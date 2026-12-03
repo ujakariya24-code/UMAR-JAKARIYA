@@ -42,6 +42,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setEnvOverrideActive(status.envOverrideActive);
       } catch (err) {
         console.error('Failed to check auth bootstrap status:', err);
+        if (!active) return;
+        if (err instanceof ApiError) {
+          setAuthError(err.message);
+        }
       } finally {
         if (active) setLoading(false);
       }

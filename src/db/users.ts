@@ -143,9 +143,27 @@ export async function authenticateAdminCredentials(
       const passOk = timingSafeStringEqual(password, expectedPass);
       if (!userOk || !passOk) return null;
 
-      const uid = `env-${expectedUser}`;
       const now = new Date();
-      const upserted = await db
+      const existingByUsername = await db
+        .select()
+        .from(users)
+        .where(eq(users.username, expectedUser))
+        .limit(1);
+
+      if (existingByUsername.length > 0) {
+        const updated = await db
+          .update(users)
+          .set({
+            role: 'admin',
+            updatedAt: now,
+          })
+          .where(eq(users.id, existingByUsername[0].id))
+          .returning();
+        return updated[0];
+      }
+
+      const uid = `env-${expectedUser}`;
+      const inserted = await db
         .insert(users)
         .values({
           uid,
@@ -166,7 +184,7 @@ export async function authenticateAdminCredentials(
         })
         .returning();
 
-      return upserted[0];
+      return inserted[0];
     }
 
     const found = await db
