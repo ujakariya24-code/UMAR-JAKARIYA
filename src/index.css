@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bl-red: #E31E52;
+  --color-bl-red-dark: #C81344;
+  --color-bl-red-deep: #9F0D35;
+  --color-bl-rose-soft: #FFF0F4;
+  --color-bl-amber: #FFB800;
+  --color-bl-amber-dark: #B45309;
+  --color-bl-amber-soft: #FFF9E6;
+  --color-bl-ink: #181A1F;
+  --color-bl-muted: #606770;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #181A1F;
+    background-color: #F5F6F8;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Bukalapak-inspired neutral light canvas with soft rose sheen */
+.itinerary-canvas {
+  background-color: #F5F6F8;
+  background-image:
+    radial-gradient(ellipse 85% 240px at 50% 0%, rgba(227, 30, 82, 0.065), transparent 72%);
+}
+
+/* Signature vibrant Bukalapak crimson-magenta gradient hero */
+.itinerary-hero {
+  background-color: #E31E52;
+  background-image:
+    radial-gradient(circle at 88% 12%, rgba(255, 184, 0, 0.2), transparent 38%),
+    radial-gradient(circle at 12% 95%, rgba(145, 10, 48, 0.45), transparent 55%),
+    linear-gradient(135deg, #C81344 0%, #E31E52 56%, #F2386A 100%);
+}
+
+/* Bold Bukalapak crimson day headline banner */
+.itinerary-day-banner {
+  background-color: #C81344;
+  background-image:
+    radial-gradient(circle at 95% 20%, rgba(255, 184, 0, 0.16), transparent 40%),
+    linear-gradient(100deg, #C21141 0%, #E31E52 68%, #EE3264 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body,
+  .itinerary-canvas {
+    background: #FFFFFF !important;
+  }
+}

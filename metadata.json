@@ -1,0 +1,6 @@
+{
+  "name": "FAJARIA MYJOURNEY",
+  "description": "Sistem digitalisasi rundown perjalanan modern oleh CV. Fajaria Multi Mandiri (FAJARIA WISATA).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
